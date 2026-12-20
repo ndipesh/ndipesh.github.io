@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dipesh Neupane, SOC analyst portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio website for an entry-level SOC analyst. It shows a Wazuh SIEM home lab and a phishing investigation case, with experience, certifications, skills and contact links. Deep navy page with sky blue and pink accents, in the style of a personal resume site.">
+<meta name="description" content="Dipesh Neupane: entry-level SOC analyst. Wazuh SIEM home lab, phishing investigations, CompTIA Security+, CrowdStrike Falcon training.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071a2e;--panel:#0f3052;--line:#1d4a73;--ink:#fff;--mute:#b9cde0;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,26,46,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+nav b{font-weight:700;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:18px;overflow-x:auto}
+nav .links a{color:var(--mute);text-decoration:none;white-space:nowrap;padding:10px 0;flex:none}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:700px){nav b{display:none}}
+header{padding:clamp(40px,7vw,88px) 0 clamp(40px,6vw,72px);background:radial-gradient(ellipse at 80% 20%,#123b63 0,transparent 60%)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font-weight:300;font-size:clamp(40px,6.5vw,72px);line-height:1.02;margin:0 0 18px;letter-spacing:-.02em}
+h1 strong{font-weight:700;display:block}
+.role{font-size:clamp(19px,2.2vw,23px);color:var(--sky);margin:0 0 18px}
+.lead{color:var(--mute);max-width:56ch;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--sky);color:var(--sky)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:28px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15px}
+.facts li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sky);margin-right:8px;vertical-align:2px}
+/* lab picture */
+.lab{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.lab svg{width:100%;height:auto;display:block}
+.feed{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px}
+.feed div{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:baseline;font-size:13px}
+.feed .lvl{color:#071a2e;background:var(--sky);border-radius:4px;padding:0 6px;font-weight:600}
+.feed .lvl.p{background:var(--pink);color:#fff}
+.feed span:last-child{color:var(--mute)}
+.cap{font-size:13px;color:var(--mute);margin:10px 0 0}
+section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
+section.alt{background:var(--deep)}
+h2{font-weight:300;font-size:clamp(32px,4.5vw,48px);line-height:1.05;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 36px;max-width:64ch}
+h3{font-size:24px;line-height:1.2;margin:0 0 6px}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);padding:clamp(22px,3vw,36px);background:var(--panel);border-radius:18px;margin-bottom:28px}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;font-size:13px;color:var(--sky);margin-bottom:10px}
+.case p{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.chips li{font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.steps li::before{content:"";width:12px;height:12px;margin:7px 0 0 6px;border-radius:50%;border:2px solid var(--sky)}
+.steps li.ok::before{background:var(--sky)}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:15px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0}
+.kv dt{color:var(--mute);font-size:15px}
+.kv dd{margin:0}
+.verdict{color:var(--pink);font-weight:700}
+.more{margin-top:20px;display:inline-block;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--panel);border-radius:14px;padding:22px}
+.card p{color:var(--mute);margin:6px 0 0;font-size:15px}
+.xp{display:grid;gap:0}
+.xp article{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.xp article:first-child{padding-top:0}
+@media(max-width:700px){.xp article{grid-template-columns:minmax(0,1fr)}}
+.when{color:var(--sky);font-size:15px}
+.xp ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
+.org{color:var(--mute);font-size:15px}
+.cert{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,48px)}
+@media(max-width:860px){.cert{grid-template-columns:minmax(0,1fr)}}
+.big{background:var(--pink);border-radius:18px;padding:28px;color:#fff}
+.big h3{font-size:32px;font-weight:700}
+.big p{margin:4px 0 0;opacity:.92}
+.small{background:var(--panel);border-radius:14px;padding:18px 22px;margin-top:16px}
+.course{list-style:none;margin:0;padding:0}
+.course li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.course li:last-child{border:0}
+.course .mono{color:var(--sky)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.skills h3{font-size:17px;color:var(--sky);font-weight:600;margin-bottom:10px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:800px){.contact{grid-template-columns:minmax(0,1fr)}}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.clist a{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 20px;background:var(--panel);border-radius:12px;text-decoration:none;color:var(--ink);min-height:56px;flex-wrap:wrap}
+.clist a span{color:var(--sky);overflow-wrap:anywhere}
+.clist a:hover{background:var(--line)}
+footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Dipesh Neupane</b><div class="links">
+<a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#certs">Certifications</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</div></div></nav>
+
+<header><div class="wrap hero">
+<div>
+<h1>Dipesh <strong>Neupane</strong></h1>
+<p class="role">Entry-level SOC analyst · Security+ certified</p>
+<p class="lead">I triage alerts, investigate threats and document what I find. I've built a Wazuh SIEM lab from scratch, investigated a live phishing site end to end, and monitor security dashboards as a SOC intern at Arkansas State University.</p>
+<div class="btns">
+<a class="btn main" href="#projects">See my work</a>
+<a class="btn" href="https://www.linkedin.com/in/dipesh-neupane-9a3a831a0/">LinkedIn</a>
+<a class="btn" href="https://github.com/ndipesh">GitHub</a>
+</div>
+<ul class="facts">
+<li>B.S. Computer Science, Arkansas State</li>
+<li>CompTIA Security+</li>
+<li>6 CrowdStrike University courses</li>
+</ul>
+</div>
+
+<figure class="lab" style="margin:0" aria-label="Diagram of the Wazuh SOC home lab">
+<svg viewBox="0 0 520 230" role="img" aria-labelledby="labt">
+<title id="labt">A macOS endpoint running Wazuh Agent 001 sends encrypted logs over TCP 1514 and 1515 to a Wazuh Manager on an Ubuntu ARM64 virtual machine.</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker></defs>
+<g font-family="Hanken Grotesk,system-ui,sans-serif">
+<rect x="8" y="40" width="176" height="150" rx="14" fill="#0f3052" stroke="#1d4a73"/>
+<rect x="38" y="64" width="116" height="72" rx="6" fill="#071a2e" stroke="#8fd3ff" stroke-width="2"/>
+<rect x="24" y="140" width="144" height="8" rx="3" fill="#8fd3ff"/>
+<text x="96" y="106" fill="#8fd3ff" font-size="13" text-anchor="middle" font-family="JetBrains Mono,monospace">agent 001</text>
+<text x="96" y="172" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">macOS endpoint</text>
+<text x="96" y="30" fill="#b9cde0" font-size="13" text-anchor="middle">Apple M3 host</text>
+
+<rect x="336" y="40" width="176" height="150" rx="14" fill="#0f3052" stroke="#1d4a73"/>
+<g fill="#071a2e" stroke="#8fd3ff" stroke-width="2">
+<rect x="366" y="60" width="116" height="26" rx="5"/><rect x="366" y="92" width="116" height="26" rx="5"/><rect x="366" y="124" width="116" height="26" rx="5"/></g>
+<g fill="#ff5c8a"><circle cx="380" cy="73" r="4"/><circle cx="380" cy="105" r="4"/><circle cx="380" cy="137" r="4"/></g>
+<text x="424" y="172" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">Wazuh Manager 4.14</text>
+<text x="424" y="30" fill="#b9cde0" font-size="13" text-anchor="middle">Ubuntu 22.04 ARM64 VM</text>
+
+<line x1="192" y1="100" x2="328" y2="100" stroke="#8fd3ff" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#ar)"/>
+<text x="260" y="88" fill="#fff" font-size="13" text-anchor="middle">TCP 1514 / 1515</text>
+<text x="260" y="122" fill="#b9cde0" font-size="12" text-anchor="middle">encrypted agent traffic</text>
+<text x="260" y="218" fill="#b9cde0" font-size="12" text-anchor="middle" font-family="JetBrains Mono,monospace">UTM shared network 192.168.64.0/24</text>
+</g></svg>
+<div class="feed mono" aria-label="Alerts seen in the lab">
+<div><span class="lvl p">5402</span><span>sudo</span><span>Privilege escalation via sudo on agent 001</span></div>
+<div><span class="lvl">5501</span><span>pam</span><span>PAM login session opened</span></div>
+<div><span class="lvl">tags</span><span>rules</span><span>NIST 800-53 · PCI-DSS · HIPAA mappings active</span></div>
+</div>
+<figcaption class="cap">My Wazuh SOC home lab, and the alert rules it fired.</figcaption>
+</figure>
+</div></header>
+
+<section id="projects"><div class="wrap">
+<h2>Security projects</h2>
+<p class="sub">Hands-on labs and investigations written up the way a Tier 1 analyst would hand them off.</p>
+
+<article class="case">
+<div>
+<span class="tag">SIEM deployment · Log analysis · Incident response</span>
+<h3>Wazuh SIEM SOC home lab</h3>
+<p>I deployed a Wazuh SIEM on an ARM64 Ubuntu Server VM running on an Apple M3 Mac, then enrolled the Mac itself as a monitored endpoint. Wazuh's quick-start installer only supports x86_64, so I installed the manager manually from the Wazuh apt repository and documented the workaround.</p>
+<p>With the agent connected, I watched live alerts come in for sudo privilege escalation and PAM logins, with NIST 800-53, PCI-DSS and HIPAA compliance tags applied.</p>
+<ul class="chips"><li>Wazuh 4.14</li><li>Ubuntu Server 22.04</li><li>UTM / QEMU</li><li>SSH</li><li>systemd</li><li>PAM</li></ul>
+<a class="more" href="https://github.com/ndipesh/01-Wazuh-SOC-Lab">Read the full lab on GitHub</a>
+</div>
+<ol class="steps">
+<li class="ok"><div><b>Provisioned the server VM</b><span>Ubuntu Server ARM64 in UTM: 2 CPU, 4 GB RAM, 20 GB disk, OpenSSH enabled.</span></div></li>
+<li class="ok"><div><b>Installed Wazuh Manager by hand</b><span>Added the signed Wazuh repository and installed the ARM64 manager package.</span></div></li>
+<li class="ok"><div><b>Enrolled the Mac endpoint</b><span>Installed the macOS agent and registered it as Agent 001 (active).</span></div></li>
+<li class="ok"><div><b>Monitored live alerts</b><span>Rule 5402 (sudo escalation) and Rule 5501 (PAM login) firing in real time.</span></div></li>
+<li class="ok"><div><b>Documented the incident</b><span>Wrote an incident report for the sudo escalation alert.</span></div></li>
+</ol>
+</article>
+
+<article class="case">
+<div>
+<span class="tag">Threat intel · Phishing triage · IOC documentation</span>
+<h3>Phishing URL investigation</h3>
+<p>I picked up an active phishing site from the PhishTank feed and investigated it as a Tier 1 analyst would: confirmed the verdict with multi-vendor results on VirusTotal, pivoted on the hosting IP to look at the wider infrastructure, documented the indicators of compromise, and mapped the attack to MITRE ATT&amp;CK.</p>
+<ul class="chips"><li>PhishTank</li><li>VirusTotal</li><li>IP pivoting</li><li>MITRE ATT&amp;CK</li></ul>
+<a class="more" href="https://github.com/ndipesh/02-Phishing-Email-Analysis">Read the case on GitHub</a>
+</div>
+<dl class="kv">
+<dt>Case</dt><dd class="mono">PA-2024-001</dd>
+<dt>Verdict</dt><dd class="verdict">Confirmed phishing (active)</dd>
+<dt>Lure</dt><dd>Credit repair scam aimed at Portuguese-speaking users in Brazil</dd>
+<dt>Domain</dt><dd><code>limpabrasil[.]online</code></dd>
+<dt>Hosting IP</dt><dd><code>66.198.240[.]31</code></dd>
+<dt>IOCs</dt><dd>1 URL, 1 domain, 1 IP</dd>
+<dt>ATT&amp;CK</dt><dd>T1566.002, Phishing: Spearphishing Link</dd>
+</dl>
+</article>
+
+<div class="grid2">
+<div class="card"><h3>DNS server and FTP from scratch</h3><p>Built a DNS server and client over UDP with query parsing and name resolution, and an FTP client-server system over TCP. Python socket programming, Computer Networks coursework.</p></div>
+<div class="card"><h3>CampusRide</h3><p>A TypeScript web app that connects students for campus ridesharing, built with an agile team workflow in Software Engineering.</p></div>
+</div>
+</div></section>
+
+<section id="experience" class="alt"><div class="wrap">
+<h2>Experience</h2>
+<p class="sub">Security work today, built on years of keeping systems and teams running.</p>
+<div class="xp">
+<article><div class="when">Aug 2026 to present</div><div><h3>SOC Intern</h3><div class="org">Arkansas State University, Information &amp; Technology Services</div>
+<ul><li>Monitor security dashboards and triage alerts in a student-led Security Operations Center</li><li>Help investigate security incidents and document response activities</li><li>Completed six CrowdStrike University courses on Falcon EDR, Next-Gen SIEM and MITRE ATT&amp;CK</li></ul></div></article>
+<article><div class="when">2023 to present</div><div><h3>Team Leader</h3><div class="org">Arkansas State University Cafeteria</div>
+<ul><li>Supervise daily operations for a team of 10+</li><li>Train new team members and resolve issues in a fast-paced environment</li></ul></div></article>
+<article><div class="when">2021 to 2022</div><div><h3>Computer Operator</h3><div class="org">Janajagaran Public Library (Read Nepal), Nuwakot, Nepal</div>
+<ul><li>Maintained library computers and troubleshot hardware and software issues</li><li>Digitized records and helped patrons with software and digital resources</li></ul></div></article>
+<article><div class="when">2019 to 2021</div><div><h3>Civil Sub-Engineer</h3><div class="org">Integrated Engineering Solutions, Kathmandu, Nepal</div>
+<ul><li>Promoted from entry level to lead site supervision and technical documentation</li></ul></div></article>
+</div>
+</div></section>
+
+<section id="certs"><div class="wrap">
+<h2>Certifications and training</h2>
+<p class="sub">Industry certification plus vendor training on the EDR and SIEM platforms SOCs use every day.</p>
+<div class="cert">
+<div>
+<div class="big"><h3>CompTIA Security+</h3><p>Core security operations, threats, incident response and governance.</p></div>
+<div class="small"><b>Google IT Fundamentals</b><div class="org">Coursera</div></div>
+<div class="small"><b>B.S. Computer Science</b><div class="org">Arkansas State University, December 2026. Coursework in cybersecurity, computer networks, operating systems, software engineering and data structures.</div></div>
+</div>
+<div class="card">
+<h3>CrowdStrike University</h3><p style="margin-bottom:10px">Six courses completed September 2026 during my SOC internship.</p>
+<ul class="course">
+<li><span class="mono">FALCON 100</span><span>Falcon Platform Architecture Overview</span></li>
+<li><span class="mono">FALCON 101</span><span>Falcon Platform Essentials</span></li>
+<li><span class="mono">FALCON 104</span><span>Getting Started with Endpoint Security</span></li>
+<li><span class="mono">FALCON 106</span><span>Customizing Dashboards in Falcon</span></li>
+<li><span class="mono">FALCON 109</span><span>Using MITRE ATT&amp;CK and Falcon Detection Methods to Understand Security Risk</span></li>
+<li><span class="mono">SIEM 100</span><span>Next-Gen SIEM Fundamentals</span></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="skills" class="alt"><div class="wrap">
+<h2>Skills</h2>
+<p class="sub">What I bring to a SOC shift.</p>
+<div class="skills">
+<div><h3>Security operations</h3><ul class="chips"><li>Alert triage</li><li>Log analysis</li><li>Incident response</li><li>Phishing analysis</li><li>IOCs</li><li>MITRE ATT&amp;CK</li></ul></div>
+<div><h3>Tools and platforms</h3><ul class="chips"><li>Wazuh SIEM</li><li>CrowdStrike Falcon EDR</li><li>CrowdStrike Next-Gen SIEM</li><li>VirusTotal</li><li>PhishTank</li><li>Linux / CLI</li><li>Ubuntu Server</li><li>UTM / QEMU</li><li>Git</li></ul></div>
+<div><h3>Networking</h3><ul class="chips"><li>TCP/IP</li><li>DNS</li><li>FTP</li><li>Socket programming</li></ul></div>
+<div><h3>Frameworks and programming</h3><ul class="chips"><li>NIST 800-53</li><li>PCI-DSS</li><li>HIPAA</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>C++</li><li>C#</li></ul></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+<div><h2>Let's talk</h2><p class="sub" style="margin:0">I'm looking for SOC analyst (Tier 1) and IT support roles. The fastest way to reach me is email or LinkedIn.</p></div>
+<ul class="clist">
+<li><a href="mailto:dipeshaa256@gmail.com">Email <span>dipeshaa256@gmail.com</span></a></li>
+<li><a href="https://www.linkedin.com/in/dipesh-neupane-9a3a831a0/">LinkedIn <span>dipesh-neupane</span></a></li>
+<li><a href="https://github.com/ndipesh">GitHub <span>ndipesh</span></a></li>
+</ul>
+</div></section>
+
+<footer><div class="wrap">© 2026 Dipesh Neupane</div></footer>
+</body>
+</html>
