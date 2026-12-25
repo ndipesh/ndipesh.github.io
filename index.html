@@ -109,7 +109,7 @@ footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(
 <div>
 <h1>Dipesh <strong>Neupane</strong></h1>
 <p class="role">Entry-level SOC analyst · Security+ certified</p>
-<p class="lead">I triage alerts, investigate threats and document what I find. I've built a Wazuh SIEM lab from scratch, investigated a live phishing site end to end, and monitored security dashboards as a SOC intern at Arkansas State University.</p>
+<p class="lead">I triage alerts, investigate threats and document what I find. I've built Wazuh SIEM labs from scratch, caught a simulated SSH brute-force attack, investigated a live phishing site end to end, and monitored security dashboards as a SOC intern at Arkansas State University.</p>
 <div class="btns">
 <a class="btn main" href="#projects">See my work</a>
 <a class="btn" href="https://www.linkedin.com/in/dipesh-neupane-9a3a831a0/">LinkedIn</a>
@@ -161,8 +161,34 @@ footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(
 
 <article class="case">
 <div>
+<span class="tag">Attack simulation · Detection · Alert triage</span>
+<h3>Home SIEM lab: brute-force detection and triage</h3>
+<p>I built a full Wazuh stack (manager, indexer and dashboard) on an Ubuntu Server 24.04 VM on my MacBook, then attacked it. Using hydra, I ran SSH password-guessing attacks against the server. No guess succeeded, and Wazuh correlated the failed logins into a single high-severity brute-force alert identifying the source.</p>
+<p>I also triaged all 146 alerts at level 7 or higher from setup and closed every one as benign with evidence. The trickiest was a permission change on <code>/etc/fwupd/fwupd.conf</code>, which I traced through file change times and service logs to the firmware updater tightening its own config.</p>
+<ul class="chips"><li>Wazuh 4.14</li><li>Ubuntu Server 24.04</li><li>hydra</li><li>OpenSSH</li><li>CIS benchmarks</li><li>MITRE ATT&amp;CK</li></ul>
+</div>
+<div>
+<dl class="kv">
+<dt>Detection</dt><dd class="verdict">Brute force caught, high severity</dd>
+<dt>Rule</dt><dd>5763, brute force from one source</dd>
+<dt>Severity</dt><dd>Level 10 of 15</dd>
+<dt>ATT&amp;CK</dt><dd>T1110, Brute Force</dd>
+<dt>Outcome</dt><dd>No login succeeded</dd>
+<dt>Triage</dt><dd>146 alerts reviewed, none malicious</dd>
+</dl>
+<p style="margin:22px 0 8px;color:var(--ink);font-weight:600">My hardening recommendations</p>
+<ol class="steps">
+<li><div><b>SSH keys only</b><span>Disable password login so guessing can't work.</span></div></li>
+<li><div><b>Fail2ban or Wazuh active response</b><span>Block an IP automatically after repeated failures.</span></div></li>
+<li><div><b>Real-time file monitoring</b><span>Replace the default 12-hour scan on critical directories.</span></div></li>
+</ol>
+</div>
+</article>
+
+<article class="case">
+<div>
 <span class="tag">SIEM deployment · Log analysis · Incident response</span>
-<h3>Wazuh SIEM SOC home lab</h3>
+<h3>Wazuh SIEM on Apple Silicon</h3>
 <p>I deployed a Wazuh SIEM on an ARM64 Ubuntu Server VM running on an Apple M3 Mac, then enrolled the Mac itself as a monitored endpoint. Wazuh's quick-start installer only supports x86_64, so I installed the manager manually from the Wazuh apt repository and documented the workaround.</p>
 <p>With the agent connected, I watched live alerts come in for sudo privilege escalation and PAM logins, with NIST 800-53, PCI-DSS and HIPAA compliance tags applied.</p>
 <ul class="chips"><li>Wazuh 4.14</li><li>Ubuntu Server 22.04</li><li>UTM / QEMU</li><li>SSH</li><li>systemd</li><li>PAM</li></ul>
@@ -245,9 +271,9 @@ footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(
 <p class="sub">What I bring to a SOC shift.</p>
 <div class="skills">
 <div><h3>Security operations</h3><ul class="chips"><li>Alert triage</li><li>Log analysis</li><li>Incident response</li><li>Phishing analysis</li><li>IOCs</li><li>MITRE ATT&amp;CK</li></ul></div>
-<div><h3>Tools and platforms</h3><ul class="chips"><li>Wazuh SIEM</li><li>CrowdStrike Falcon EDR</li><li>CrowdStrike Next-Gen SIEM</li><li>VirusTotal</li><li>PhishTank</li><li>Linux / CLI</li><li>Ubuntu Server</li><li>UTM / QEMU</li><li>Git</li></ul></div>
+<div><h3>Tools and platforms</h3><ul class="chips"><li>Wazuh SIEM</li><li>CrowdStrike Falcon EDR</li><li>CrowdStrike Next-Gen SIEM</li><li>VirusTotal</li><li>PhishTank</li><li>hydra</li><li>Linux / CLI</li><li>Ubuntu Server</li><li>UTM / QEMU</li><li>Git</li></ul></div>
 <div><h3>Networking</h3><ul class="chips"><li>TCP/IP</li><li>DNS</li><li>FTP</li><li>Socket programming</li></ul></div>
-<div><h3>Frameworks and programming</h3><ul class="chips"><li>NIST 800-53</li><li>PCI-DSS</li><li>HIPAA</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>C++</li><li>C#</li></ul></div>
+<div><h3>Frameworks and programming</h3><ul class="chips"><li>NIST 800-53</li><li>CIS benchmarks</li><li>PCI-DSS</li><li>HIPAA</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>C++</li><li>C#</li></ul></div>
 </div>
 </div></section>
 
