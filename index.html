@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dipesh Neupane, SOC analyst portfolio</title>
-<meta name="claude:search" content="A one-page personal portfolio website for an entry-level SOC analyst. It shows a Wazuh SIEM home lab and a phishing investigation case, with experience, certifications, skills and contact links. Deep navy page with sky blue and pink accents, in the style of a personal resume site.">
-<meta name="description" content="Dipesh Neupane: entry-level SOC analyst. Wazuh SIEM home lab, phishing investigations, CompTIA Security+, CrowdStrike Falcon training.">
+<meta name="claude:search" content="A one-page personal portfolio website for an entry-level SOC analyst. It shows Splunk and Wazuh SIEM home labs and a phishing investigation case, with experience, certifications, skills and contact links. Deep navy page with sky blue and pink accents, in the style of a personal resume site.">
+<meta name="description" content="Dipesh Neupane: entry-level SOC analyst. Splunk and Wazuh SIEM home labs, phishing investigations, CompTIA Security+, CrowdStrike Falcon training.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +56,7 @@ h3{font-size:24px;line-height:1.2;margin:0 0 6px}
 @media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
 .tag{display:inline-block;font-size:13px;color:var(--sky);margin-bottom:10px}
 .case p{color:var(--mute)}
+pre{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0;overflow-x:auto}pre code{overflow-wrap:normal;white-space:pre;color:var(--sky)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
 .chips li{font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -109,7 +110,7 @@ footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(
 <div>
 <h1>Dipesh <strong>Neupane</strong></h1>
 <p class="role">Entry-level SOC analyst · Security+ certified</p>
-<p class="lead">I triage alerts, investigate threats and document what I find. I've built Wazuh SIEM labs from scratch, caught a simulated SSH brute-force attack, investigated a live phishing site end to end, and monitored security dashboards as a SOC intern at Arkansas State University.</p>
+<p class="lead">I triage alerts, investigate threats and document what I find. I've built SIEM labs in Splunk and Wazuh, written an SPL detection rule that caught a simulated SSH brute-force attack, investigated a live phishing site end to end, and monitored security dashboards as a SOC intern at Arkansas State University.</p>
 <div class="btns">
 <a class="btn main" href="#projects">See my work</a>
 <a class="btn" href="https://www.linkedin.com/in/dipesh-neupane-9a3a831a0/">LinkedIn</a>
@@ -158,6 +159,30 @@ footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(
 <section id="projects"><div class="wrap">
 <h2>Security projects</h2>
 <p class="sub">Hands-on labs and investigations written up the way a Tier 1 analyst would hand them off.</p>
+
+<article class="case">
+<div>
+<span class="tag">Splunk · Detection engineering · Investigation</span>
+<h3>Splunk SSH brute-force detection lab</h3>
+<p>I installed Splunk Enterprise and used the Universal Forwarder, running as a least-privileged user, to send an Ubuntu server's <code>/var/log/auth.log</code> to it. I learned SPL by investigating the logs, then wrote a detection rule and saved it as a scheduled alert that runs every 5 minutes with High severity.</p>
+<p>When I attacked the server with hydra, the alert fired automatically. I investigated 24 failed logins from one source IP in a few seconds, across parallel connections, which pointed to an automated tool rather than a person mistyping. No login succeeded. I also checked a successful login from earlier and confirmed it was my own Mac. I built a dashboard of failed logins over time, top source IPs and attack volume.</p>
+<ul class="chips"><li>Splunk Enterprise</li><li>SPL</li><li>Universal Forwarder</li><li>Ubuntu Server 24.04</li><li>hydra</li><li>UTM</li></ul>
+</div>
+<div>
+<dl class="kv">
+<dt>Verdict</dt><dd class="verdict">Automated brute force, no compromise</dd>
+<dt>Failed logins</dt><dd>24 from one source IP</dd>
+<dt>Alert</dt><dd>Scheduled every 5 min over 15 min, High severity</dd>
+<dt>Threshold</dt><dd>More than 5 failures per IP, to avoid flagging a typo</dd>
+</dl>
+<p style="margin:22px 0 8px;color:var(--ink);font-weight:600">My detection rule</p>
+<pre><code>index=main sourcetype=linux_secure "Failed password"
+| rex "from (?&lt;src_ip&gt;\S+) port"
+| stats count by src_ip
+| where count &gt; 5</code></pre>
+<p style="font-size:15px">Lesson learned: the VM clock drifted while the host slept, so I'd keep every system synced with NTP before trusting log timestamps for alerting.</p>
+</div>
+</article>
 
 <article class="case">
 <div>
@@ -271,7 +296,7 @@ footer{padding:28px 0;color:var(--mute);font-size:14px;border-top:1px solid var(
 <p class="sub">What I bring to a SOC shift.</p>
 <div class="skills">
 <div><h3>Security operations</h3><ul class="chips"><li>Alert triage</li><li>Log analysis</li><li>Incident response</li><li>Phishing analysis</li><li>IOCs</li><li>MITRE ATT&amp;CK</li></ul></div>
-<div><h3>Tools and platforms</h3><ul class="chips"><li>Wazuh SIEM</li><li>CrowdStrike Falcon EDR</li><li>CrowdStrike Next-Gen SIEM</li><li>VirusTotal</li><li>PhishTank</li><li>hydra</li><li>Linux / CLI</li><li>Ubuntu Server</li><li>UTM / QEMU</li><li>Git</li></ul></div>
+<div><h3>Tools and platforms</h3><ul class="chips"><li>Splunk Enterprise</li><li>SPL</li><li>Wazuh SIEM</li><li>CrowdStrike Falcon EDR</li><li>CrowdStrike Next-Gen SIEM</li><li>VirusTotal</li><li>PhishTank</li><li>hydra</li><li>Linux / CLI</li><li>Ubuntu Server</li><li>UTM / QEMU</li><li>Git</li></ul></div>
 <div><h3>Networking</h3><ul class="chips"><li>TCP/IP</li><li>DNS</li><li>FTP</li><li>Socket programming</li></ul></div>
 <div><h3>Frameworks and programming</h3><ul class="chips"><li>NIST 800-53</li><li>CIS benchmarks</li><li>PCI-DSS</li><li>HIPAA</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>C++</li><li>C#</li></ul></div>
 </div>
